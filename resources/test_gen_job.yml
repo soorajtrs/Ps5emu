@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    test_generation:
+      name: "[${bundle.target}] AI test generation pipeline"
+      max_concurrent_runs: 10
+      parameters:
+        - { name: repo_url,  default: "" }
+        - { name: branch,    default: main }
+        - { name: file_path, default: "" }
+        - { name: approver,  default: "${var.notify_email}" }
+      email_notifications:
+        on_failure: ["${var.notify_email}"]
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+            dependencies:
+              - ../dist/*.whl
+              - pytest>=8
+              - pytest-cov>=5
+              - pyspark>=3.5
+      tasks:
+        - task_key: generate_and_validate
+          environment_key: default      # serverless; swap for new_cluster to use classic compute
+          python_wheel_task:
+            package_name: aitestgen
+            entry_point: aitestgen
+            parameters:
+              - --repo-url
+              - "{{job.parameters.repo_url}}"
+              - --branch
+              - "{{job.parameters.branch}}"
+              - --file-path
+              - "{{job.parameters.file_path}}"
+              - --approver
+              - "{{job.parameters.approver}}"
+              - --llm-endpoint
+              - ${var.llm_endpoint}

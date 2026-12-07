@@ -1,0 +1,31 @@
+bundle:
+  name: ai-test-pipeline
+
+artifacts:
+  aitestgen_wheel:
+    type: whl
+    build: python -m pip wheel . --no-deps -w dist
+    path: .
+
+variables:
+  llm_endpoint:
+    description: Model Serving endpoint used by the agents
+    default: databricks-claude-sonnet-4-5
+  secret_scope:
+    description: Secret scope containing `github-token`
+    default: aitestgen
+  notify_email:
+    description: Default approver / failure notification email
+    default: ""
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    run_as:
+      user_name: ${workspace.current_user.userName}

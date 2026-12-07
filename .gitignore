@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env*
+.pytest_cache/
+.coverage
+coverage.json
+.databricks/
+dist/
+build/
+.aider*
+*.log
+.DS_Store

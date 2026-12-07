@@ -1,0 +1,5 @@
+# Databricks Apps config. Deploy with: databricks apps deploy <app-name> --source-code-path /Workspace/Users/<you>/testgen-app (upload the webapp/ folder)
+command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: TESTGEN_JOB_ID
+    value: ""   # optional: set to the deployed job id; otherwise looked up by name

@@ -1,0 +1,27 @@
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ed;--ink:#171c29;--mute:#6b7382;--brand:#ff382b;--side:#121722;--ok:#179a5c;--okbg:#e0f7ea;--run:#2666eb;--runbg:#e6efff;--bad:#d62626;--badbg:#ffe8e8;--warn:#b37300;--warnbg:#fff2d9}
+*{box-sizing:border-box}body{margin:0;display:flex;min-height:100vh;font:14px/1.4 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.side{width:240px;background:var(--side);padding:24px 20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px;margin-bottom:20px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+nav{display:flex;flex-direction:column;gap:6px;flex:1}nav a{color:#b8bfcc;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a.on{background:#242b3b;color:#fff;font-weight:600}
+.ws{background:#1f2633;border-radius:8px;padding:12px;color:#fff;display:flex;flex-direction:column}.ws small{color:#b8bfcc;font-size:11px}
+main{flex:1;padding:32px 40px;display:flex;flex-direction:column;gap:24px;min-width:0}
+h1{margin:0;font-size:28px}.sub{color:var(--mute);margin:4px 0 0}.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;font:600 14px Inter,system-ui;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.stats{display:flex;gap:16px}.stat{flex:1;padding:18px 20px}.stat span{color:var(--mute);font-weight:500;font-size:13px}.stat b{display:block;font-size:30px;margin-top:6px}
+table{width:100%;border-collapse:collapse}th{font-size:12px;text-align:left;color:var(--mute);padding:12px 24px;background:#fafbfc;border-bottom:1px solid var(--line)}
+td{padding:16px 24px;border-bottom:1px solid var(--line);color:var(--mute)}td:first-child{color:var(--ink);font-weight:500}tr.row{cursor:pointer}tr.row:hover td{background:#fafbfc}
+.table{padding:0;overflow:hidden}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:500}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.Passed{color:var(--ok);background:var(--okbg)}.Running,.Queued{color:var(--run);background:var(--runbg)}.Failed{color:var(--bad);background:var(--badbg)}.Cancelled{color:var(--warn);background:var(--warnbg)}
+.cols{display:flex;gap:24px;align-items:flex-start}.cols>.card:first-child{flex:1}
+form{display:flex;flex-direction:column;gap:20px}label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}label small{font-weight:400;color:var(--mute)}
+input{padding:10px 12px;border:1px solid #d1d6e0;border-radius:8px;font:14px Inter,system-ui}
+.side-card{width:400px;display:flex;flex-direction:column;gap:18px}.step{display:flex;gap:12px}.step i{width:28px;height:28px;border-radius:50%;background:var(--runbg);color:var(--run);display:grid;place-items:center;font:700 13px Inter;flex:none}.step p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.err{color:var(--bad)}.crumb{color:var(--mute);font-weight:500;font-size:13px;text-decoration:none}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:20px}.st{display:flex;gap:10px;align-items:center}.st i{width:28px;height:28px;border-radius:50%;background:#f0f2f5;color:var(--mute);display:grid;place-items:center;font:700 13px Inter;font-style:normal}
+.st.done i{background:var(--okbg);color:var(--ok)}.st.active i{background:var(--runbg);color:var(--run)}.st small{display:block;color:var(--mute)}.line{flex:1;height:2px;background:var(--line);margin:0 12px}.line.done{background:var(--ok)}
+pre{margin:0;background:#141a24;color:#d1dbee;padding:20px;border-radius:12px;overflow:auto;font:13px/1.5 "Roboto Mono",ui-monospace,monospace}
+.kv{display:flex;flex-direction:column;gap:10px}.kv div{display:flex;justify-content:space-between;gap:12px}.kv span{color:var(--mute)}
